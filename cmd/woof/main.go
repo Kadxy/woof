@@ -12,7 +12,7 @@ var (
 	date    = "unknown"
 )
 
-const rootHelp = `woof — Bark push notifier for you and AI agents.
+const rootHelp = `woof — Minimal Bark push notifier CLI for AI agents.
 
 Usage:
   woof <command> [flags]

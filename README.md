@@ -4,7 +4,7 @@
 
 # woof
 
-Minimal Bark push notifier CLI for humans and AI agents.
+Minimal Bark push notifier CLI for AI agents.
 
 ## Quick Start
 
