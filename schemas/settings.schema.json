@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Kadxy/woof/main/schemas/settings.schema.json",
+  "title": "woof settings",
+  "description": "Configuration schema for ~/.woof/settings.toml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["bark"],
+  "properties": {
+    "agent": {
+      "type": "object",
+      "description": "Agent session-start prompt injection settings.",
+      "additionalProperties": false,
+      "properties": {
+        "prompt": {
+          "type": "string",
+          "description": "Prompt text printed verbatim by `woof __internal session-start`."
+        }
+      }
+    },
+    "bark": {
+      "type": "object",
+      "description": "Bark server, device, encryption, and default push field settings.",
+      "additionalProperties": false,
+      "required": ["server", "device_key", "timeout_seconds"],
+      "properties": {
+        "server": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://[^\\s/]+(/.*)?$",
+          "minLength": 1,
+          "examples": ["https://api.day.app"],
+          "description": "Bark server base URL (required; must be an http:// or https:// URL)."
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "examples": [10],
+          "description": "HTTP request timeout in seconds."
+        },
+        "device_key": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^/\\s]+$",
+          "description": "Raw Bark device key (required; not a URL)."
+        },
+        "encryption": {
+          "type": "object",
+          "description": "Optional end-to-end encryption settings (must match the Bark iOS app settings).",
+          "additionalProperties": false,
+          "required": ["mode", "key"],
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": ["cbc", "gcm"],
+              "description": "AES cipher mode: cbc (PKCS#7 padding, 16-byte random IV) or gcm (12-byte random IV)."
+            },
+            "key": {
+              "type": "string",
+              "pattern": "^(?:[\\x20-\\x7e]{16}|[\\x20-\\x7e]{24}|[\\x20-\\x7e]{32})$",
+              "description": "AES key of 16, 24, or 32 bytes (AES-128, AES-192, or AES-256). Never sent to the server."
+            }
+          }
+        },
+        "defaults": {
+          "type": "object",
+          "description": "Default Bark /push fields merged into every `woof send` call when not passed on the CLI.",
+          "additionalProperties": false,
+          "properties": {
+            "group": {
+              "type": "string",
+              "description": "Notification group name used in Notification Center and Bark history."
+            },
+            "icon": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https?://[^\\s/]+(/.*)?$",
+              "description": "Custom notification icon URL (http/https; requires iOS 15+ / watchOS 11+)."
+            },
+            "image": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https?://[^\\s/]+(/.*)?$",
+              "description": "Image attachment URL (http/https) shown when expanding the notification."
+            },
+            "badge": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "App icon badge number (replaces current value; 0 clears badge and notifications)."
+            },
+            "level": {
+              "type": "string",
+              "enum": ["active", "timeSensitive", "passive", "critical"],
+              "description": "Interruption level: active, timeSensitive (breaks Focus), passive (silent list only), or critical (bypasses mute, requires permission)."
+            },
+            "volume": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10,
+              "description": "Alert volume (0-10) for level=critical notifications."
+            },
+            "call": {
+              "type": "string",
+              "const": "1",
+              "description": "Set to \"1\" to repeat the notification ringtone for 30 seconds."
+            },
+            "sound": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Ringtone name (built-in or imported .caf sound, e.g. minuet)."
+            },
+            "soundUrl": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https?://[^\\s/]+(/.*)?$",
+              "description": "URL (http/https) to a .caf audio file (<=30s, <=6MB) played as the alert sound."
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "description": "URL opened when tapping the notification (supports http/https Universal Links and custom URL schemes)."
+            },
+            "action": {
+              "type": "string",
+              "enum": ["alert", "none"],
+              "description": "Tap behavior: alert opens copy/share sheet; none opens the app without navigating (url takes precedence if also set)."
+            },
+            "isArchive": {
+              "type": "string",
+              "enum": ["1", "0"],
+              "description": "Whether to archive the push in Bark history: \"1\" saves, \"0\" does not save."
+            },
+            "ttl": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Retention time in seconds for archived notifications before automatic deletion."
+            }
+          }
+        }
+      }
+    }
+  }
+}

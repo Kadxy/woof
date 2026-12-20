@@ -1,0 +1,48 @@
+#:schema https://raw.githubusercontent.com/Kadxy/woof/main/schemas/settings.schema.json
+
+[agent]
+prompt = """
+# woof
+`woof` is a CLI for sending push notifications to the user's device via Bark.
+
+Usage:
+- Quick: `woof send "<title>" "<body>"`
+- Time-sensitive: `woof send -u "<title>" "<body>"` — can break through system controls such as Notification Summary and Focus; use only when immediate attention is needed
+- More options: run `woof send --help` for full syntax and flags such as Markdown, URL, copy, sound, and critical alerts
+
+When to notify:
+- Notify when the user explicitly asks, or when they are likely away from the session and need to know—for example, a long task finishes, fails, or gets blocked needing a decision.
+- Skip routine replies, active back-and-forth, and repeated notifications for the same event.
+- Follow any in-session instruction from the user to stop or start notifying.
+
+Make the title specific and put the key info first—notification banners truncate long text.
+"""
+
+[bark]
+server = "https://bark.example.com"
+timeout_seconds = 10
+device_key = "YOUR_BARK_DEVICE_KEY"
+
+# [bark.encryption]
+# mode = "cbc"
+# key = ""
+
+[bark.defaults]
+# --- Delivery & Archive ---
+group = "cloud-agents"
+level = "active"
+isArchive = "1"
+# ttl = 86400
+
+# --- Sound & Alerts ---
+# sound = "minuet"
+# soundUrl = "https://example.com/alert.caf"
+# volume = 5
+# call = "1"
+
+# --- Visual & Interaction ---
+icon = "https://raw.githubusercontent.com/Kadxy/woof/main/assets/icon.png"
+# image = "https://example.com/image.png"
+# badge = 1
+# url = "https://example.com"
+# action = "alert"

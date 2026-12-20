@@ -1,0 +1,4 @@
+bin/
+dist/
+/woof
+settings.toml
